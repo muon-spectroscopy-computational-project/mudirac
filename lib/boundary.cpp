@@ -63,10 +63,10 @@ void boundaryDiracCoulomb(DiracState &state, double m, double Z, double R) {
     // Finite size
     if (k < 0) {
       state.P[0] = pow(state.grid[0], -k);
-      state.Q[0] = pow(state.grid[0], -k + 1) * 1.5 * Z * Physical::alpha / (R * (-2 * k + 1));
+      state.Q[0] = -pow(state.grid[0], -k + 1) * 1.5 * Z * Physical::alpha / (R * (-2 * k + 1));
     } else {
       state.P[0] = pow(state.grid[0], k + 2);
-      state.Q[0] = -pow(state.grid[0], k + 1) * Physical::c * (2 * k + 1) * R / (1.5 * Z);
+      state.Q[0] = pow(state.grid[0], k + 1) * Physical::c * (2 * k + 1) * R / (1.5 * Z);
     }
   }
 
